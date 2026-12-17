@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWHAS Calculator — Age Weighted Health Assessment Score | DiGeMed Lab</title>
+  <meta
+    name="description"
+    content="Interactive AWHAS multivariable logistic regression calculator estimating diabetes probability from age, sex, weight, height, and waist circumference, derived in 675,147 Indian adults (NFHS-5), alongside nine anthropometric indices."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F3864'/%3E%3Cpath d='M8 22L22 8M11 19l2 2M15 15l2 2M19 11l2 2' stroke='%23EAF3FB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <main class="calculator-frame">
+      <header class="app-header">
+        <div class="kicker">Age Weighted Health Assessment Score</div>
+        <h1 class="title">AWHAS calculator</h1>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="lede">
+          A multivariable logistic regression model estimating the probability of diabetes from anthropometric and
+          demographic measurements, derived in 675,147 Indian adults (NFHS-5).
+        </p>
+      </header>
+
+      <section class="top-grid" aria-label="Measurements and estimated probability">
+        <!-- Left card: Inputs -->
+        <div class="panel panel-sky" id="measurements-panel">
+          <h2 class="sec">Your measurements</h2>
+          <p class="hint">Example baseline values shown — enter measurements within the indicated ranges.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="input-weight">Weight, kg (25–200)</label>
+            <div class="stepper-control" id="wrap-weight">
+              <input
+                type="number"
+                id="input-weight"
+                min="25"
+                max="200"
+                step="0.5"
+                value="65.0"
+                inputmode="decimal"
+                aria-describedby="err-weight"
+              />
+              <button type="button" class="step-btn" data-step-target="weight" data-step-dir="-1" aria-label="Decrease weight">&minus;</button>
+              <button type="button" class="step-btn" data-step-target="weight" data-step-dir="1" aria-label="Increase weight">+</button>
+            </div>
+            <div class="field-error" id="err-weight" role="alert"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-height">Height, cm (120–210)</label>
+            <div class="stepper-control" id="wrap-height">
+              <input
+                type="number"
+                id="input-height"
+                min="120"
+                max="210"
+                step="0.5"
+                value="165.0"
+                inputmode="decimal"
+                aria-describedby="err-height"
+              />
+              <button type="button" class="step-btn" data-step-target="height" data-step-dir="-1" aria-label="Decrease height">&minus;</button>
+              <button type="button" class="step-btn" data-step-target="height" data-step-dir="1" aria-label="Increase height">+</button>
+            </div>
+            <div class="field-error" id="err-height" role="alert"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-waist">Waist circumference, cm (40–170)</label>
+            <div class="stepper-control" id="wrap-waist">
+              <input
+                type="number"
+                id="input-waist"
+                min="40"
+                max="170"
+                step="0.5"
+                value="82.0"
+                inputmode="decimal"
+                aria-describedby="err-waist"
+              />
+              <button type="button" class="step-btn" data-step-target="waist" data-step-dir="-1" aria-label="Decrease waist circumference">&minus;</button>
+              <button type="button" class="step-btn" data-step-target="waist" data-step-dir="1" aria-label="Increase waist circumference">+</button>
+            </div>
+            <div class="field-error" id="err-waist" role="alert"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-hip">Hip circumference, cm (50–180; indices only)</label>
+            <div class="stepper-control" id="wrap-hip">
+              <input
+                type="number"
+                id="input-hip"
+                min="50"
+                max="180"
+                step="0.5"
+                value="95.0"
+                inputmode="decimal"
+                aria-describedby="err-hip"
+              />
+              <button type="button" class="step-btn" data-step-target="hip" data-step-dir="-1" aria-label="Decrease hip circumference">&minus;</button>
+              <button type="button" class="step-btn" data-step-target="hip" data-step-dir="1" aria-label="Increase hip circumference">+</button>
+            </div>
+            <div class="field-error" id="err-hip" role="alert"></div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="input-age">Age, years (18–100)</label>
+              <div class="stepper-control" id="wrap-age">
+                <input
+                  type="number"
+                  id="input-age"
+                  min="18"
+                  max="100"
+                  step="1"
+                  value="35"
+                  inputmode="numeric"
+                  aria-describedby="err-age"
+                />
+                <button type="button" class="step-btn" data-step-target="age" data-step-dir="-1" aria-label="Decrease age">&minus;</button>
+                <button type="button" class="step-btn" data-step-target="age" data-step-dir="1" aria-label="Increase age">+</button>
+              </div>
+              <div class="field-error" id="err-age" role="alert"></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-sex">Sex</label>
+              <div class="select-wrap">
+                <select id="input-sex">
+                  <option value="Female">Female</option>
+                  <option value="Male" selected>Male</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="btn-reset" id="btn-reset">Reset to defaults</button>
+          </div>
+        </div>
+
+        <!-- Right card: Estimated probability -->
+        <div class="panel panel-mint" id="probability-panel" aria-live="polite">
+          <h2 class="sec">Estimated probability</h2>
+          <div class="cap">AWHAS &middot; estimated probability of diabetes</div>
+          <div class="big" id="prob-readout">2.9<small>%</small></div>
+          <div class="eval-summary" id="eval-summary">
+            Evaluated for: Male &middot; 35 yrs &middot; 65.0 kg &middot; 165.0 cm &middot; Waist 82.0 cm
+          </div>
+          <div class="hr"></div>
+          <div class="kv">
+            <div>
+              <div class="cap">AWHAS log-odds</div>
+              <div class="v" id="log-odds-val">-3.511</div>
+            </div>
+            <div>
+              <div class="cap">Sex coding</div>
+              <div class="v" id="sex-code-val">M = 0</div>
+            </div>
+          </div>
+
+          <div class="warn is-hidden" id="warn-invalid">
+            Enter valid measurements within the indicated ranges on the left to update the estimate.
+          </div>
+          <div class="warn is-hidden" id="warn-age"></div>
+          <div class="warn is-hidden" id="warn-anat"></div>
+
+          <p class="note">
+            Population-level estimate from a cross-sectional survey in which 2.7% had diabetes. It is not a diagnosis,
+            a screening result or medical advice, and does not replace a blood glucose or HbA1c test.
+          </p>
+        </div>
+      </section>
+
+      <!-- How to read this estimate -->
+      <section class="read" aria-labelledby="heading-read">
+        <h2 class="sec" id="heading-read">How to read this estimate</h2>
+        <div class="readgrid">
+          <div>
+            <div class="dots" id="dots-grid" aria-hidden="true"></div>
+          </div>
+          <div>
+            <p class="lead" id="lead-sentence"></p>
+            <div class="cap" id="position-cap">Position among NFHS-5 men</div>
+            <div class="bar" aria-hidden="true">
+              <span class="mark" id="pct-bar-mark" style="left: 55.0%"></span>
+            </div>
+            <div class="barlab" aria-hidden="true">
+              <span>lowest</span>
+              <span>highest</span>
+            </div>
+            <p id="pct-sentence"></p>
+            <p id="avg-sentence"></p>
+            <p id="cutoff-sentence"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Individual anthropometric indices -->
+      <section class="idx" aria-labelledby="heading-indices">
+        <h2 class="sec" id="heading-indices">Individual anthropometric indices</h2>
+        <div class="idx-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Index</th>
+                <th scope="col">Value</th>
+                <th scope="col" id="cutoff-col-header">NFHS-5 cut-off (men)</th>
+                <th scope="col">Compared with cut-off</th>
+                <th scope="col">AUC in NFHS-5</th>
+              </tr>
+            </thead>
+            <tbody id="indices-tbody"></tbody>
+          </table>
+        </div>
+        <div class="s" id="indices-footnote"></div>
+      </section>
+
+      <!-- Model equation -->
+      <section class="eq" aria-labelledby="heading-equation">
+        <div class="cap" id="heading-equation">Model equation</div>
+        <div class="f">
+          AWHAS = &minus;5.8183 + 0.0186&middot;Weight &minus; 0.0229&middot;Height + 0.0296&middot;Waist +
+          0.0700&middot;Age &minus; 0.2580&middot;Sex
+        </div>
+        <p class="s">
+          Weight in kg, height and waist in cm, age in years; sex: female = 1, male = 0. Probability p = 1 / (1 +
+          e<sup>&minus;AWHAS</sup>). Fitted by logistic regression in 70% of adults aged 18&ndash;54 years (87.5% women)
+          from India's National Family Health Survey-5 (2019&ndash;21); diabetes by adapted ADA criteria (single
+          capillary glucose or medication). Externally evaluated in LASI (India, 45&ndash;54 years) and in non-Hispanic
+          Asian participants of NHANES (USA).
+        </p>
+      </section>
+
+      <footer class="foot">
+        No data entered here are stored &middot;
+        <a href="https://github.com/DiGeMed" target="_blank" rel="noopener">DiGeMed Lab</a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
